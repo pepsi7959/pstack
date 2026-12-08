@@ -27,3 +27,17 @@ Give each slide one short subtitle line, about ten words, that says its point th
 Render one silent landscape video, such as an mp4, with motion between slides. Every frame is the slide itself, edge to edge, above its subtitle strip. Make the frames from the slides, never by recording a screen, and burn each subtitle into its slide's frames so it stays on screen for the slide's whole hold. Draw text with a renderer that shapes it, such as a browser. Pillow without its raqm layout and ffmpeg drawtext without HarfBuzz break scripts such as Thai, Arabic, and Devanagari. The hold is the time a slide is fully on screen, not counting the motion into or out of it. Hold each slide long enough to read the words it adds, at least one second for each three words. A slide adds its subtitle and each word that was not on the slide before it, including a label it changes. The first slide adds all its words. Words inside a screenshot do not count.
 
 Before you embed the video, check the rendered file. Look at one frame from each slide at chat size, and check that its subtitle is readable and covers nothing. Check every character too: no boxes, no dotted circles, and no marks apart from their letters. Measure each hold by matching the file's frames to the slide, not with a still-frame detector, which counts the faint ends of a fade as still. Count the words each slide adds against its measured hold. Fix any slide you cannot read in that time, render again, and check again.
+
+### Bound media jobs
+
+On macOS and Linux, use the bundled [frame matcher](scripts/match-frames.py) for each slide. Resolve its path relative to this skill's `SKILL.md`:
+
+```sh
+python3 /absolute/path/to/ketchup-video/scripts/match-frames.py video.mp4 slide.png --timeout 60 > scores.txt
+```
+
+It prints each frame's timestamp and `lavfi.signalstats.YAVG` difference. Use those scores to measure the hold. The helper requires Python 3, `ffmpeg`, and `ffprobe`. It stops at the video's duration and kills its process group on timeout, SIGINT, or SIGTERM. Increase the finite timeout only when the measured workload needs it. A nonzero exit means the scores are incomplete; discard them and report or resolve the failure before continuing.
+
+For other render or verification commands, bound both media length and wall-clock time. Give looped images an explicit output duration or frame limit. With multi-input filters, also use `shortest=1`; a looped image with the default `blend` settings can keep processing after the video ends. On platforms without the helper, use a runner that stops the entire child process tree on timeout or cancellation.
+
+Wait for each media job to exit before publishing or deleting its temporary directory. If a tool times out, is cancelled, or returns a background job ID, check whether its child processes remain. Stop only the processes started for this job and verify they exited. Deleting files or a chat session does not stop a process that still has those files open.
