@@ -30,14 +30,14 @@ Before you embed the video, check the rendered file. Look at one frame from each
 
 ### Bound media jobs
 
-On macOS and Linux, use the bundled [frame matcher](scripts/match-frames.py) for each slide. Resolve its path relative to this skill's `SKILL.md`:
+On macOS and Linux, measure each hold with the bundled [frame matcher](scripts/match-frames.py), found in this skill's folder:
 
 ```sh
-python3 /absolute/path/to/ketchup-video/scripts/match-frames.py video.mp4 slide.png --timeout 60 > scores.txt
+python3 <skill folder>/scripts/match-frames.py video.mp4 slide.png --timeout 60 > scores.txt
 ```
 
-It prints each frame's timestamp and `lavfi.signalstats.YAVG` difference. Use those scores to measure the hold. The helper requires Python 3, `ffmpeg`, and `ffprobe`. It stops at the video's duration and kills its process group on timeout, SIGINT, or SIGTERM. Increase the finite timeout only when the measured workload needs it. A nonzero exit means the scores are incomplete; discard them and report or resolve the failure before continuing.
+It prints each frame's time and its difference from the slide, stops at the video's end, and stops its own processes on timeout or cancel. A nonzero exit means the scores are incomplete, so discard them.
 
-For other render or verification commands, bound both media length and wall-clock time. Give looped images an explicit output duration or frame limit. With multi-input filters, also use `shortest=1`; a looped image with the default `blend` settings can keep processing after the video ends. On platforms without the helper, use a runner that stops the entire child process tree on timeout or cancellation.
+Bound every other media command in length and in time. A looped image needs an output duration, and a filter with two inputs needs `shortest=1`, or the job runs on after the video ends. Without the helper, use a runner that stops the whole process tree on timeout.
 
-Wait for each media job to exit before publishing or deleting its temporary directory. If a tool times out, is cancelled, or returns a background job ID, check whether its child processes remain. Stop only the processes started for this job and verify they exited. Deleting files or a chat session does not stop a process that still has those files open.
+Before you delete a temporary folder, wait for its jobs to exit. After a timeout, a cancel, or a background job, stop the processes this job started and check that they exited, because deleting files or a session does not stop them.
