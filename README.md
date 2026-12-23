@@ -6,7 +6,7 @@ start agents with `poteto-mode` and they follow playbooks, verify against the re
 
 ## install
 
-pstack is an opencode plugin (tested on 2.3.2 and 2.4.2). what changed from upstream pstack is in the [changelog](./CHANGELOG.md).
+pstack is an opencode plugin (tested on 2.3.2, 2.4.2, and 2.6.6). what changed from upstream pstack is in the [changelog](./CHANGELOG.md).
 
 ### from npm
 
@@ -76,7 +76,7 @@ the plugin registers the skills, one slash command per skill, and the agents. a 
 | `pstack-explorer` | read-only exploration for `/how` |
 | `comment-sicko` | `/no-comments` |
 
-set `"disabled": true` on a `pstack-runner-*` agent to remove a panel seat, and keep at least two. two opencode settings are worth turning on: `"experimental": { "subagent_depth": 2, "todo": true }`. the first lets delegates spawn their own subagents, the second gives agents a todo list.
+set `"disabled": true` on a `pstack-runner-*` agent to remove a panel seat, and keep at least two. one opencode setting is worth turning on: `"experimental": { "todo": true }` gives agents a todo list. before opencode 2.6.0, also set `"subagent_depth": 2` there so delegates can spawn their own subagents. later versions default to 2.
 
 workers run on your computer in their own git worktrees instead.
 

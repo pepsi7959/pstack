@@ -68,9 +68,8 @@ Never write a model into the pstack checkout.
 
 Offer each once as a plain yes or no with neither marked as recommended, and write only what the user accepts, with the same recipe on `.experimental`:
 
-- `experimental.subagent_depth: 2` lets a delegate spawn its own subagents. Without it, a delegate does that work itself.
+- `experimental.subagent_depth: 2` lets a delegate spawn its own subagents. Offer it only when `opencode --version` is below 2.6.0, because later versions default to 2.
 - `experimental.todo: true` gives agents `todowrite`. Without it, they keep the list in the reply.
-- `experimental.automations: true` allows a timed heartbeat on long runs.
 
 ### 6. Confirm
 

@@ -111,7 +111,7 @@ opencode debug agents | jq -r '.[] | select(.id | test("^(poteto-agent|comment-s
 
 **Writers never share a checkout.** When more than one writer runs at once, you included, each has its own git worktree. A lone delegate may use the task's worktree, and then you do not edit or run suites in it until the delegate finishes. The `subagent` tool takes no folder, so the brief names the absolute worktree path and the base commit. Splitting files in prose is not a lock.
 
-**Nested subagents** need `experimental.subagent_depth` above 1. At the limit, do the work yourself and say so.
+**Nested subagents** stop at `experimental.subagent_depth`, which is 2 by default since opencode 2.6.0 and 1 before that. At the limit, do the work yourself and say so.
 
 You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on an agent from another vendor.
 
