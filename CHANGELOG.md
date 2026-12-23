@@ -2,6 +2,16 @@
 
 this repository is an opencode port of pstack v0.15.48 by Lauren Tan, taken from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) at commit `005d8f6e`. this file lists what the port changes from that version and why. in the tables, "Cursor and Claude Code plugin" means that version, and "opencode plugin" means this repository.
 
+## 0.1.3 (2026-12-23)
+
+checked on opencode 2.6.6 with a mock model: every skill, slash command, and agent loads and runs.
+
+| change | why |
+| --- | --- |
+| the [autonomous run playbook](./skills/poteto-mode/playbooks/autonomous-run.md) calls `tools.automation.create` and `tools.automation.delete` for its heartbeat | the old name, `tools.opencode.automation_create`, does not exist, so the call failed |
+| [`/setup-pstack`](./skills/setup-pstack/SKILL.md) no longer offers `experimental.automations` | opencode removed that setting. automations are on by default, and the top-level `automations: false` turns them off |
+| [`/setup-pstack`](./skills/setup-pstack/SKILL.md), [`/poteto-mode`](./skills/poteto-mode/SKILL.md), and the [readme](./README.md) ask for `experimental.subagent_depth` only before opencode 2.6.0 | opencode 2.6.0 raised the default from 1 to 2 |
+
 ## 0.1.2 (2026-12-09)
 
 | change | why |

@@ -14,7 +14,7 @@ opencode plugin add @pepsi7959/pstack
 opencode reload
 ```
 
-To pin a release, use `github:pepsi7959/pstack#v0.1.2` in place of the npm name. To edit pstack itself, clone it and add the clone's absolute path to `plugins` in your `opencode.json` instead:
+To pin a release, use `github:pepsi7959/pstack#v0.1.3` in place of the npm name. To edit pstack itself, clone it and add the clone's absolute path to `plugins` in your `opencode.json` instead:
 
 ```json
 {

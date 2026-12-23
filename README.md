@@ -23,7 +23,7 @@ opencode reload
 to install a released version, name its tag:
 
 ```bash
-opencode plugin add github:pepsi7959/pstack#v0.1.2
+opencode plugin add github:pepsi7959/pstack#v0.1.3
 ```
 
 to install the latest commit on `main` instead:

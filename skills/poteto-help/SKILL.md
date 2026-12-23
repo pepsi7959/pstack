@@ -35,7 +35,7 @@ When no role has a model and it matters, ask whether the user wants to pick a mo
 
 ## Get set up
 
-1. Run `opencode plugin add @pepsi7959/pstack`, then `opencode reload`. To pin a release, use `github:pepsi7959/pstack#v0.1.2` instead. To edit pstack itself, add a clone's absolute path to `plugins` in `opencode.json`.
+1. Run `opencode plugin add @pepsi7959/pstack`, then `opencode reload`. To pin a release, use `github:pepsi7959/pstack#v0.1.3` instead. To edit pstack itself, add a clone's absolute path to `plugins` in `opencode.json`.
 2. Optional: run [`/setup-pstack`](../setup-pstack/SKILL.md). It maps a model to each role in `opencode.json`. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/poteto-mode`, a goal, and a check that can pass or fail.
 
